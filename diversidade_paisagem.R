@@ -10,8 +10,6 @@ library(terra)
 
 library(tidyterra)
 
-library(ggview)
-
 library(magick)
 
 library(landscapemetrics)
