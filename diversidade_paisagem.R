@@ -16,6 +16,8 @@ library(landscapemetrics)
 
 library(gganimate)
 
+library(grid)
+
 # Shapefile da APA Aldeiba Beiberibe ----
 
 ## Importar ----
