@@ -206,8 +206,7 @@ df_area_mata |>
                                   hjust = 0.5),
         plot.subtitle = element_text(color = "black", size = 30,
                                      hjust = 0.5),
-        panel.border = element_rect(color = "black", linewidth = 1)) +
-  ggview::canvas(height = 10, width = 12)
+        panel.border = element_rect(color = "black", linewidth = 1))
 
 ggsave(filename = "./area_de_mata.png",
        height = 10, width = 12)
