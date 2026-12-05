@@ -145,7 +145,7 @@ mapas_mata <- purrr::imap(
             color = "black",
             fill = "transparent",
             linewidth = 1) +
-    labs(title = paste0("Área de Mata APA Aldeia Beiberibe para o ano de ", ano),
+    labs(title = paste0("Área de vegetação natural da APA Aldeia Beiberibe para o ano de ", ano),
          subtitle = "Fonte: MapBiomas",
          fill = NULL) +
     coord_sf(expand = FALSE,
