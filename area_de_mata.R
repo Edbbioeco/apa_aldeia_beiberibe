@@ -115,17 +115,15 @@ codigos
 raster_mata <- purrr::imap(
   raster_uso_trat,
   ~.x |>
-      tidyterra::mutate(
-        !!{{paste0("brazil_coverage_", .y)}} := dplyr::case_when(
+    dplyr::rename("uso_cobertura" = 1) |>
+    tidyterra::mutate(uso_cobertura = dplyr::case_when(
 
-          .data[[paste0("brazil_coverage_", .y)]] %in%
-            (codigos |> as.numeric()) ~ "Mata",
-          .default = .data[[paste0("brazil_coverage_", .y)]] |> as.character()
+      uso_cobertura %in% codigos ~ "Vegetação natural",
+      .default = uso_cobertura
 
         )
       ) |>
-      tidyterra::filter(
-        .data[[paste0("brazil_coverage_", .y)]] == "Mata"),
+      tidyterra::filter(uso_cobertura == "Vegetação natural"),
   .progress = TRUE)
 
 raster_mata
