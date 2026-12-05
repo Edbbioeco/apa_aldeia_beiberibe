@@ -48,6 +48,8 @@ geometria
 
 ## Baixar ----
 
+options(timeout = 1200)
+
 raster_uso <- purrr::map(
   1985:2025,
   \(periodo){
