@@ -158,7 +158,8 @@ mapas_mata <- purrr::imap(
           plot.title = element_text(color = "black", size = 30,
                                     hjust = 0.5),
           plot.subtitle = element_text(color = "black", size = 30,
-                                       hjust = 0.5))
+                                       hjust = 0.5),
+          panel.border = element_rect(color = "black", linewidth = 1.5))
 
     },
   .progress = TRUE)
