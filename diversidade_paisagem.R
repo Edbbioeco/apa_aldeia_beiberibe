@@ -50,31 +50,39 @@ geometria
 
 ## Baixar ----
 
-raster_uso <- purrr::map(
+options(timeout = 1200)
+
+uso_solo <- purrr::map(
   1985:2025,
   \(periodo){
 
-    tryCatch({
+    url <- ee$ImageCollection("projects/mapbiomas-public/assets/brazil/lulc/v1")$
+      filter(ee$Filter$eq("collection_id", 11))$
+      filter(ee$Filter$eq("year", periodo))$
+      first()$
+      select("classification")$
+      getDownloadURL(
+        list(
+          region = geometria,
+          scale = 30,
+          crs = "EPSG:4326",
+          format = "GEO_TIFF"
+        )
+      )
 
-      terra::rast(paste0(
-        "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection_10/lulc/coverage/brazil_coverage_",
-        periodo,
-        ".tif")) |>
-        terra::crop(apa) |>
-        terra::mask(apa)
+    arquivo <- tempfile(fileext = ".tif")
 
-      },
-      error = \(e) {
+    download.file(url, arquivo, mode = "wb", quiet = TRUE)
 
-        message("Erro no ano ", periodo, ": ", e$message) |>
-          crayon::red()
-        NULL
+    terra::rast(arquivo) |>
+      terra::mask(apa) |>
+      terra::toMemory()
 
-      })
-
-    },
+  },
   .progress = TRUE) |>
   setNames(1985:2025 |> as.character())
+
+uso_solo
 
 ## Retirar os NULL ----
 
