@@ -36,6 +36,16 @@ ggplot() +
 rgee::ee_Initialize(project = Sys.getenv("gee_id"),
                     drive = TRUE)
 
+## Extrair geometrias ----
+
+geometria <- apa |>
+  sf::st_as_sf() |>
+  sf::st_zm(drop = TRUE, what = "ZM") |>
+  rgee::sf_as_ee()  |>
+  (\(x) x$geometry()$bounds())()
+
+geometria
+
 ## Baixar ----
 
 raster_uso <- purrr::map(
