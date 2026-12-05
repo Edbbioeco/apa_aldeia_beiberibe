@@ -158,8 +158,7 @@ mapas_mata <- purrr::imap(
           plot.title = element_text(color = "black", size = 30,
                                     hjust = 0.5),
           plot.subtitle = element_text(color = "black", size = 30,
-                                       hjust = 0.5)) +
-    ggview::canvas(height = 10, width = 12)
+                                       hjust = 0.5))
 
     },
   .progress = TRUE)
