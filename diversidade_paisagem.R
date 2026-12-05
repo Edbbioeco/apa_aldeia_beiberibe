@@ -167,8 +167,7 @@ mapas <- purrr::pmap(
               legend.title = element_text(color = "black", size = 20),
               legend.position = "bottom",
               plot.title = element_text(color = "black", size = 30),
-              plot.subtitle = element_text(color = "black", size = 30)) +
-        ggview::canvas(height = 10, width = 16)
+              plot.subtitle = element_text(color = "black", size = 30))
 
       }
 
