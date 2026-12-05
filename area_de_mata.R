@@ -12,6 +12,8 @@ library(tidyterra)
 
 library(magick)
 
+library(grid)
+
 library(gganimate)
 
 # Shapefile da APA Aldeiba Beiberibe ----
