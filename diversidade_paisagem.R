@@ -136,7 +136,7 @@ mapas <- purrr::pmap(
   list(raster_uso_trat,
        cores,
        classes,
-       1985:2024),
+       1985:2025),
   purrr::in_parallel(
 
     \(raster, cor, classe, ano){
