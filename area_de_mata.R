@@ -31,6 +31,11 @@ ggplot() +
 
 # Raster de uso e cobertura do solo ----
 
+## Ativar Google Earth Enginee ----
+
+rgee::ee_Initialize(project = Sys.getenv("gee_id"),
+                    drive = TRUE)
+
 ## Baixar ----
 
 raster_uso <- purrr::map(
