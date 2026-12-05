@@ -82,10 +82,9 @@ raster_uso <- purrr::map(
 
 raster_uso
 
-## Retirar os NULL ----
+## Transformar os dados em fatores ----
 
 raster_uso_trat <- raster_uso |>
-  purrr::compact() |>
   purrr::map(~.x |> terra::as.factor())
 
 raster_uso_trat
