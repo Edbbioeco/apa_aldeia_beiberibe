@@ -9,3 +9,9 @@ library(elevatr)
 library(terra)
 
 library(tidyterra)
+
+# Shapefile da APA Beiberibe ----
+
+## Importar ----
+
+apa <- sf::st_read("./shapefiles/apa_aldeiabeberibe.shp")
