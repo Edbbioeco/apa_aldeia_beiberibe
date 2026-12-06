@@ -10,6 +10,8 @@ library(terra)
 
 library(tidyterra)
 
+library(lidR)
+
 # Shapefile da APA Beiberibe ----
 
 ## Importar ----
