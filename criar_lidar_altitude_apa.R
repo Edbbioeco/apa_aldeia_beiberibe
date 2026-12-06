@@ -64,3 +64,9 @@ las_apa <- elev |>
                 ReturnNumber = 1L,
                 NumberOfReturns = 1L) |>
   lidR::LAS(crs = sf::st_crs(31985))
+
+## Visualizar ----
+
+las_apa |>
+  lidR::plot(color = "Z",
+             pal = viridis::viridis(n = 100))
