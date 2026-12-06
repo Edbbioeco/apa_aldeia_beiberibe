@@ -12,6 +12,8 @@ library(tidyterra)
 
 library(lidR)
 
+library(viridis)
+
 # Shapefile da APA Beiberibe ----
 
 ## Importar ----
