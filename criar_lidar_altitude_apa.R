@@ -70,3 +70,12 @@ las_apa <- elev |>
 las_apa |>
   lidR::plot(color = "Z",
              pal = viridis::viridis(n = 100))
+
+## Visualizar com escala ----
+
+las_apa |>
+  lidR::payload() |>
+  dplyr::mutate(Z = Z * 10) |>
+  lidR::LAS(crs = sf::st_crs(31985)) |>
+  lidR::plot(color = "Z",
+             pal = viridis::viridis(n = 100))
