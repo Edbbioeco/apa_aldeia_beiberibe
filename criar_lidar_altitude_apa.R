@@ -79,3 +79,8 @@ las_apa |>
   lidR::LAS(crs = sf::st_crs(31985)) |>
   lidR::plot(color = "Z",
              pal = viridis::viridis(n = 100))
+
+## Exportar LAs ----
+
+las_apa |>
+  lidR::writeLAS("las_apa.las")
