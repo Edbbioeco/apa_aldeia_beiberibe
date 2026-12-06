@@ -49,3 +49,18 @@ ggplot() +
                                   barheight = 20,
                                   barwidth = 2.5,
                                   frame.colour = "black"))
+
+# Modelo 3D de Altitude ----
+
+## Criar modelo 3D ----
+
+las_apa <- elev |>
+  terra::project(y = "EPSG:31985",
+                 method = "bilinear",
+                 res = 7.5) |>
+  terra::as.data.frame(xy = TRUE, na.rm = TRUE) |>
+  dplyr::rename(z = 3) |>
+  dplyr::mutate(Classification = 2L,
+                ReturnNumber = 1L,
+                NumberOfReturns = 1L) |>
+  lidR::LAS(crs = sf::st_crs(31985))
